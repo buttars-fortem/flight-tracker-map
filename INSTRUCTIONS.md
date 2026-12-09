@@ -14,7 +14,16 @@ Do all of the work with Claude Code from the terminal, in auto mode. Claude writ
 
 **Time.** Expect 1.5–3 hours end to end for the required scope, about 1–2 of them hands-on: the low end if you know Claude Code and the stack, the high end if they're new to you. We won't judge you on how long it took. Review is what we care about most, so spend your time there. Design changes and bonuses are optional. Send it back when you're done.
 
-**No Claude Code?** Codex, Cursor, or a similar agentic tool is fine. Name the tool and model at the top of your README, and point it at the repo's `CLAUDE.md`, which it may not read on its own. pen.dev's **Settings → MCP** lists the agents it can connect to the design, including Codex CLI; Cursor isn't listed. If yours can't connect, export PNGs of the Foundations page and the screens you're building instead.
+**No Claude Code?** Codex, Cursor, or a similar agentic tool is fine. Name the tool and model in your README, and point it at the repo's `CLAUDE.md`, which it may not read on its own. pen.dev's **Settings → MCP** lists the agents it can connect to the design, including Codex CLI; Cursor isn't listed. If yours can't connect, export PNGs of the Foundations page and the screens you're building instead.
+
+## What's in this repo
+
+- `backend/` — the finished server. Don't modify it; its contract is in `backend/README.md`.
+- `frontend/` — the SvelteKit starter, where all your code goes.
+- `ux/flight-track-map.pen` — the design.
+- `PLAN.md` and `README.md` — your plan and your write-up. Both start as templates.
+- `CLAUDE.md` — context for Claude Code: what to read, where to work, the stack rules.
+- `docs/` — notes for the exercise's maintainers; you can ignore it.
 
 ## Setup
 
@@ -66,7 +75,7 @@ Your first prompt should have Claude read the design and summarize the component
 - The map in the screens is a stand-in image. Use the starter's OpenFreeMap basemap.
 - `TrackMarker` and `ClassGlyph` are the reference for markers, whether you draw them as MapLibre layers or HTML markers.
 - Keyboard shortcut hints belong to the keyboard bonus. The info toasts in screens 08 and 19 don't need a Retry button.
-- Screen 25 writes the tick's time as `time`; the real field is `simTime`. Where the design and `backend/README.md` disagree, the README wins.
+- Screen 25 writes the tick's time as `time`; the real field is `simTime`. Where the design and `backend/README.md` disagree, `backend/README.md` wins.
 
 ## The backend
 
@@ -141,7 +150,7 @@ The design shows the panels. This is the behavior it can't show.
 - Your private copy of this repo, shared with `brandonbuttars`. When it's ready, email Buttars at **[brandon.buttars@fortemtech.com](mailto:brandon.buttars@fortemtech.com)** with the URL; a GitHub invite alone doesn't tell us you're done. Please don't make it public.
 - `PLAN.md` at the repo root, committed before your first feature commit and kept honest: what you'll build in what order, your state shape, any design changes, and what you cut
 - `install` then `dev` in `frontend/` runs it cold against the backend
-- `frontend/README.md`, rewritten by Claude as yours: the tool and model you used, how to run it, your decisions and trade-offs, and how you worked with Claude Code: how you prompted it, what it got wrong, and what you corrected
+- `README.md` at the repo root, completed by Claude: keep "How to run" (update it if your setup changes), and fill in the tool and model you used, your decisions and trade-offs, and how you worked with Claude Code: how you prompted it, what it got wrong, and what you corrected
 - Questions: email the same address. We'll answer anything about the backend or the design, but not "how should I build X."
 
 ### Done means

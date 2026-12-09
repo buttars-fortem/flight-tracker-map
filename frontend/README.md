@@ -34,6 +34,6 @@ Import from `src/lib` with `#lib/...` (for example `#lib/components/ui/button/in
 
 The four classification icons are in `static/icons/` and served at `/icons/<classification>.svg`.
 
-## Your plan and README
+## Your plan and write-up
 
-Write your plan in [`PLAN.md`](../PLAN.md) at the repo root, or have Claude write it, and commit it before your first feature commit. When you deliver, have Claude replace this README with yours; [INSTRUCTIONS.md](../INSTRUCTIONS.md#deliver) says what it should cover.
+Both live at the repo root: your plan in [`PLAN.md`](../PLAN.md), and your write-up in [`README.md`](../README.md). This file stays a reference for the starter.

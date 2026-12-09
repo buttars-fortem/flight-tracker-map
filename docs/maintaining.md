@@ -2,12 +2,12 @@
 
 Notes for whoever maintains this repo. Candidates don't need this file; `CLAUDE.md` is written for them.
 
-This is a hiring exercise for frontend candidates. Candidates make a private copy of this repo, run `backend/`, and build the design in `ux/flight-track-map.pen` inside `frontend/`, against the backend's WebSocket stream. `INSTRUCTIONS.md` is what they read; `README.md` is how to run things.
+This is a hiring exercise for frontend candidates. Candidates make a private copy of this repo, run `backend/`, and build the design in `ux/flight-track-map.pen` inside `frontend/`, against the backend's WebSocket stream. `INSTRUCTIONS.md` is what they read; `README.md` and `PLAN.md` are templates they complete.
 
 ## Layout
 
 - `INSTRUCTIONS.md` — the exercise. Edit only when the exercise itself changes.
-- `README.md` — how to run the backend and the whole system.
+- `README.md` — the candidate's README: ships with "How to run" filled in and empty sections Claude completes at the end.
 - `CLAUDE.md` — context for the candidate's Claude Code (or other agent). Keep it in step with `INSTRUCTIONS.md`.
 - `PLAN.md` — an empty plan template, with headings, for candidates to fill in.
 - `backend/` — complete Node app: simulation, REST, WebSocket. Built from `docs/build-prompt.md`.
@@ -15,7 +15,7 @@ This is a hiring exercise for frontend candidates. Candidates make a private cop
 - `ux/flight-track-map.pen` — the design. Open with pen.dev; read with the `pencil` MCP.
 - `docs/build-prompt.md` — the spec that built `backend/` and `frontend/`, with a progress checklist at the top.
 - `docs/design-plan.md` — the plan the design file was built from, with as-built deviations.
-- `docs/images/` — screenshots used in `INSTRUCTIONS.md` and `README.md`.
+- `docs/images/` — screenshots used in `INSTRUCTIONS.md`.
 
 ## Rules
 

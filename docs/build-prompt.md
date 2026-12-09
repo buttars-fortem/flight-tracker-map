@@ -24,6 +24,7 @@ These take precedence over anything in the spec below:
 
 - Candidates work in a private copy of the whole repo, and all their code goes in `frontend/`.
 - The candidate's plan goes in `PLAN.md` at the repo root, which ships with headings for what to cover. There is no `frontend/docs/plan/`.
+- The root `README.md` is the candidate's README: it ships with "How to run" filled in and empty sections for the candidate's write-up. Running details beyond that live in `INSTRUCTIONS.md` and `backend/README.md`.
 - The repo has a single `CLAUDE.md`, at the root, written for the candidate's agent. There is no `frontend/CLAUDE.md`. Maintainer notes are in `docs/maintaining.md`.
 - shadcn-svelte uses the default Vega preset (neutral base color); version 1.8.2 has no Slate. Imports use `#lib`, since SvelteKit 3 has no `$lib`.
 - Track ids are `TRK-01` … `TRK-50`, matching the design. Pin `@sveltejs/kit` to `^3.5.2`, and exclude `maplibre-gl` from Vite's dependency pre-bundling so its worker loads.
