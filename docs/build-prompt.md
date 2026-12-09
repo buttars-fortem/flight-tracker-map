@@ -8,7 +8,7 @@ Update this checklist as you go: tick each item when it's done and committed. Wh
 
 **Status: NOT READY**
 
-- [ ] Repo root files (`.gitignore`, `LICENSE`, `.nvmrc`, `frontend/static/icons/.gitkeep`) — committed
+- [x] Repo root files (`.gitignore`, `LICENSE`, `.nvmrc`, `frontend/static/icons/.gitkeep`) — committed
 - [ ] `backend/` built — committed
 - [ ] `frontend/` starter built — committed
 - [ ] All nine Verify checks pass — fixes committed
