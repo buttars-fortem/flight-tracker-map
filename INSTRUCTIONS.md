@@ -17,6 +17,7 @@ A first pass with Claude Code takes about an hour. Plan on 3–4 hours total to 
 - Web app only, desktop browser (latest Chrome is enough). No mobile layout, nothing native.
 - Build it with Claude Code from the terminal — any model
 - Start from `frontend/` in this repo: client-only SvelteKit, Tailwind, shadcn-svelte, `maplibre-gl`, a Vite proxy to the backend, Prettier + ESLint, and a page that renders an empty map. Copy its contents, dotfiles included (`.nvmrc`, `.gitignore`, `.prettierignore`), into your own repo and build from there. Keep it client-only: no server routes, no `load` functions.
+- Give Claude Code the exercise context in your own repo: copy this file to `docs/INSTRUCTIONS.md` and `backend/README.md` to `docs/backend.md`. The starter's `CLAUDE.md` tells Claude to read them, and only your repo is in front of it. The design stays open in pen.dev, where Claude reads it through the MCP.
 - The starter is on SvelteKit 3, which replaced the `$lib` alias with `#lib` (Node subpath imports): `import { cn } from '#lib/utils.js'`. `$lib` imports fail to build.
 - Node 26.13.1 (`.nvmrc` is in the starter); npm, pnpm, or yarn — your choice; the starter ships with pnpm, so delete `pnpm-lock.yaml` if you switch, and commit your lockfile
 - Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`); no stores, no `export let`, no `on:` directives
@@ -144,7 +145,7 @@ The design shows the panels. This is the behavior it can't show.
 
 ### Suggested order
 
-1. Create your repo, copy the starter in, run it against the backend, confirm the map renders; write and commit the plan
+1. Create your repo, copy the starter in, add `docs/INSTRUCTIONS.md` and `docs/backend.md`, run it against the backend, confirm the map renders; write and commit the plan
 2. The Foundations components the required states use, on top of shadcn-svelte
 3. WebSocket client; markers moving
 4. Trails, selection, details

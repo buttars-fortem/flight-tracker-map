@@ -34,6 +34,10 @@ This is SvelteKit 3: import from `src/lib` with `#lib/...` (for example `#lib/co
 
 The four classification icons are in `static/icons/` and served at `/icons/<classification>.svg`.
 
+## Exercise docs
+
+Copy the exercise's `INSTRUCTIONS.md` to `docs/INSTRUCTIONS.md` and its `backend/README.md` to `docs/backend.md`. `CLAUDE.md` tells Claude Code to read both before writing code.
+
 ## Your plan
 
 Put your plan in `docs/plan/` and commit it before your first feature commit.

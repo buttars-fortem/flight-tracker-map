@@ -69,7 +69,7 @@ When you begin the exercise you have:
 - A `docs/plan/` folder in the starter, holding only a README, which is where your plan goes before your first feature commit
 - The four classification icons from the design in `frontend/static/icons/`
 
-Copy the contents of `frontend/`, dotfiles included, into your own repo and start there. Don't fork this repo.
+Copy the contents of `frontend/`, dotfiles included, into your own repo and start there. Also copy `INSTRUCTIONS.md` to `docs/INSTRUCTIONS.md` and `backend/README.md` to `docs/backend.md` in your repo, so Claude Code has the exercise and the backend contract in front of it. Don't fork this repo.
 
 ## Maintainers: rebuilding
 
