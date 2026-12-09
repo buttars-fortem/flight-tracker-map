@@ -23,6 +23,15 @@ A take-home exercise for frontend candidates. You get a running backend that sim
 - The [pen.dev desktop app](https://www.pen.dev/downloads) to open the design (the free plan is enough)
 - Claude Code, with the Pencil MCP (`pencil`) connected so it can read the design — see INSTRUCTIONS.md
 
+## Find your way around the design
+
+The design has two pages, and pen.dev opens on **Screens**. Click the page name at the bottom left of the window to switch to **Foundations**:
+
+![Clicking the page name at the bottom left opens the page list: Foundations and Screens](docs/images/pen-pages-menu.png)
+
+- **Foundations** — the design tokens and the reusable components. Build these first.
+- **Screens** — one page shown in 45 numbered states. Only some are required; [INSTRUCTIONS.md](INSTRUCTIONS.md#the-design) says which.
+
 ## Run the backend
 
 ```sh

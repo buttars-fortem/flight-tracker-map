@@ -6,16 +6,16 @@
 
 Take a design and ship it. You get a pen.dev design, a running backend that simulates flight tracks and streams them over a WebSocket, and a bare SvelteKit starter. You build the frontend: a MapLibre map with the tracks on it and the panels in the design, working against the live stream.
 
-We expect you to build most or all of it with AI. That's the point. What we want to see is how you take a design to working software with Claude Code in the loop: your plan, how you steer it, what it gets wrong and how you catch it, and the judgment you add on top. If you have time and see a way to make the design better, do it — and tell us why.
+Do all of the work with Claude Code from the terminal: the code, the components, fixes, refactors, and the edits to your docs. Your job is to plan, prompt, review, and correct, not to type the implementation yourself. That's the point, and the time estimate below assumes it. What we want to see is how you take a design to working software with Claude Code in the loop: your plan, how you steer it, what it gets wrong and how you catch it, and the judgment you add on top. If you have time and see a way to make the design better, do it — and tell us why.
 
-A first pass with Claude Code takes about an hour. Plan on 3–4 hours total to review what it built properly and write it up. That estimate is for implementing the design as it is. Changing the design and the bonus items are optional: if you're short on time, skip them and note in your plan what you would have done. You have one week from receiving this. Required scope first; flair and bonuses after.
+**Time.** We assume you run Claude Code in auto mode: you prompt it, and it works through the edits and commands on its own without you approving each step or tending it. Expect about 2 hours end to end for the required scope, implementing the design as it is. Much of that is Claude working. Your hands-on time (setting up, prompting, reviewing what it built, and running the checks) should be closer to 1–1.5 hours. Review is the part we care about most, so spend your time there rather than cutting it short. Changing the design and the bonus items are optional: if you're short on time, skip them and note in your plan what you would have done. You have one week from receiving this. Required scope first; flair and bonuses after.
 
 ## Setup
 
 - Create your public GitHub repo up front, before you write any code, and push as you go
 - Commit early and often: small, focused commits, one logical change each, with messages that say why. We read the history to see how you break up the work, so don't save it all for a few big commits at the end.
 - Web app only, desktop browser (latest Chrome is enough). No mobile layout, nothing native.
-- Build it with Claude Code from the terminal — any model
+- Build everything with Claude Code from the terminal — any model. If you fix something by hand, say so in your README and why Claude couldn't.
 - Start from `frontend/` in this repo: client-only SvelteKit, Tailwind, shadcn-svelte, `maplibre-gl`, a Vite proxy to the backend, Prettier + ESLint, and a page that renders an empty map. Copy its contents, dotfiles included (`.nvmrc`, `.gitignore`, `.prettierignore`), into your own repo and build from there. Keep it client-only: no server routes, no `load` functions.
 - Give Claude Code the exercise context in your own repo: copy this file to `docs/INSTRUCTIONS.md` and `backend/README.md` to `docs/backend.md`. The starter's `CLAUDE.md` tells Claude to read them, and only your repo is in front of it. The design stays open in pen.dev, where Claude reads it through the MCP.
 - The starter is on SvelteKit 3, which replaced the `$lib` alias with `#lib` (Node subpath imports): `import { cn } from '#lib/utils.js'`. `$lib` imports fail to build.
@@ -39,24 +39,24 @@ The free plan allows 5 days a month of designing with an agent, and each day Cla
 
 Match the design's structure, layout, and behavior; pixel-perfect isn't required. Implementing it as it is is a complete answer. If you have time to make it yours and see an improvement — better hierarchy, a clearer interaction, motion that helps, a detail the design missed — make it, and note what you changed and why in your plan. Where the design is silent, make a sensible call and note that too. We'd rather see your taste than a tracing.
 
-The design has two pages:
+The design has two pages, and it's easy to miss that there's more than one. pen.dev opens on **Screens**. The current page's name sits at the bottom left of the window; click it to open the page list, then pick **Foundations** or **Screens**.
+
+| The current page, bottom left                                                                                           | Click it to switch pages                                                                      |
+| ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| ![pen.dev shows the current page's name, Screens, at the bottom left of the window](./docs/images/pen-pages-button.png) | ![Clicking it opens the page list: Foundations and Screens](./docs/images/pen-pages-menu.png) |
 
 - **Foundations** — the design tokens and the reusable components: primitives like `ThreatBadge`, `ClassGlyph`, `TrackMarker`, `TrackRow`, `FieldRow`, `MetricTile`, `SegmentedItem`, `FilterToggle`, `RangeSlider` and `StatusPill`; the four panels with their variants; the app bar and map controls; and overlays like `Toast`, `Banner`, popovers and dialogs.
 - **Screens** — one page (a map with an app bar and four panels) shown in 45 numbered states. They aren't 45 separate screens: each shows the same page in a different state, sometimes with an overlay on top.
 
-**Components first.** Before you build the page, build the Foundations components that the required states use (see "Which states to build" below) as Svelte components in `src/lib/components/`, composed from the shadcn-svelte components in `components/ui`. Build the rest only when you get to the polish or bonus states that need them. Use shadcn as the base for anything it already provides (buttons, toggles, selects, sliders, cards, badges, sheets), and write your own components for the layout and domain pieces the design repeats: panel frames, field rows, metric tiles, track rows, the threat badge (on top of shadcn's `Badge`) and the class glyphs. Then assemble the page from those components and drive every state from app state.
+**Components first.** Before you build the page, build the Foundations components that the required states use (see "Which states to build" below) as Svelte components in `src/lib/components/`, composed from the shadcn-svelte components in `components/ui`. Build the rest only if you take on a bonus that needs them. Use shadcn as the base for anything it already provides (buttons, toggles, selects, sliders, cards, badges, sheets), and write your own components for the layout and domain pieces the design repeats: panel frames, field rows, metric tiles, track rows, the threat badge (on top of shadcn's `Badge`) and the class glyphs. Then assemble the page from those components and drive every state from app state.
 
 The purpose is that each design state becomes data, not markup. Once a panel takes its state from the app, "paused", "stopped" or "track selected" needs no new UI, and an overlay like the reconnect banner is an existing component plus a condition. It also keeps one look across the app and gives you a small, consistent component API to reason about. Extract a component when the design repeats a piece or when it makes a panel easier to read; don't wrap every shadcn component just to wrap it.
 
 Keep the two levels separate. Small components (badges, glyphs, rows, tiles, the panel frame) take plain props and know nothing about the app. The panels read app state and call its actions directly, and pass plain values down to the small components. App state never gets threaded through layers of props.
 
-**Which states to build.** You don't need to build all 45 states on the Screens page:
+**Which states to build.** Build screens **01–25**, except **16** (follow mode) and **20** (sortable list and per-track hide). Everything else (16, 20, and 26–45, including the dark theme) is bonus.
 
-- **Required:** 01–05 and 08–12 (simulation states, editing and validating track count, the regenerated set, the tick-rate select, selection, trails), 17–19 (filters), and 25 (two tabs following one simulation)
-- **Optional polish, if you have time:** 06–07 (command pending, regenerating), 13–15 (track-data toggle, hover states, zoomed-out labels), and 21–24 (connecting, reconnecting, command errors)
-- **Bonus only:** 16 (follow mode), 20 (sortable list and per-track hide), 26–36 (the design's two "(bonus)" sections), and 37–45 (dark theme)
-
-**Controls you see but don't need.** The required states also show controls that belong to optional or bonus features: the eye toggle on each track row, panel drag handles and collapse buttons, the app bar's tool buttons (Panels, Layers, Basemap, Polygons, Theme, Performance, Fullscreen), the fit-to-bounds control, and the Follow and Center buttons in the Details panel. Leave them out or render them inactive; they only need to work if you build that bonus. The Labels chips in the Tracks panel (ID / Alt / Speed / Dist) and the app bar's "Track data: All | Selected" toggle are optional polish (screen 13); the required part is altitude visible on the map. The same goes for the distance rings, the system-center marker, and "distance from center" in labels and Details: nice to have, not required.
+**Controls you see but don't need.** Screens 01–25 also show controls that belong to bonus features: the eye toggle on each track row, panel drag handles and collapse buttons, the app bar's tool buttons (Panels, Layers, Basemap, Polygons, Theme, Performance, Fullscreen), the fit-to-bounds control, and the Follow and Center buttons in the Details panel. Leave them out or render them inactive; they only need to work if you build that bonus.
 
 **Known quirks in the design.** Keyboard shortcut hints, like `⇧⌘A` in the tick-rate menu, belong to the keyboard-access bonus. The info toasts in screens 08 and 19 show a Retry button; only failed commands need one. The diagram in screen 25 writes the tick's time as `time`; the real field is `simTime`. When the design and `backend/README.md` disagree, the README wins.
 
@@ -75,15 +75,15 @@ In this repo under `backend/`. From that folder, install and start with your pac
 
 **You tell it** (REST under `/api`, JSON):
 
-| Endpoint | Purpose |
-| --- | --- |
-| `POST /api/simulation/play` · `/pause` · `/stop` | Change state. Stop resets time to 0 and tracks to their start. |
-| `PUT /api/simulation/time` | Scrub to a sim time (0–120 s), in any state |
-| `PUT /api/simulation/speed` | 0.5 / 1 / 2 / 4 |
-| `PUT /api/simulation/tick-rate` | 1 / 4 / 10 / 16 |
-| `PUT /api/settings/track-count` | 1–50; rejected with 409 unless stopped; regenerates the tracks |
-| `PUT /api/settings/filters` | Save your filter state (any JSON object) so it survives a reload |
-| `GET /api/state` | The current state, shaped like a `snapshot` |
+| Endpoint                                         | Purpose                                                          |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| `POST /api/simulation/play` · `/pause` · `/stop` | Change state. Stop resets time to 0 and tracks to their start.   |
+| `PUT /api/simulation/time`                       | Scrub to a sim time (0–120 s), in any state                      |
+| `PUT /api/simulation/speed`                      | 0.5 / 1 / 2 / 4                                                  |
+| `PUT /api/simulation/tick-rate`                  | 1 / 4 / 10 / 16                                                  |
+| `PUT /api/settings/track-count`                  | 1–50; rejected with 409 unless stopped; regenerates the tracks   |
+| `PUT /api/settings/filters`                      | Save your filter state (any JSON object) so it survives a reload |
+| `GET /api/state`                                 | The current state, shaped like a `snapshot`                      |
 
 The server is the source of truth. It owns the clock; the sim runs 120 s and wraps. The client never runs a clock of its own — it renders what the stream says, and sends commands.
 
@@ -102,7 +102,7 @@ The design shows the panels. This is the behavior it can't show.
 - Centered on `40.347600, -111.758776` (MapLibre takes `[lng, lat]`), zoom and compass controls
 - One marker per track: icon by classification, rotated to heading, colored by threat — `threat` red, `unknown` gold, `friendly` blue. The four classification glyphs from the design are in `frontend/static/icons/` (served at `/icons/drone.svg`, `/icons/plane.svg`, `/icons/bird.svg`, `/icons/unknown.svg`): 24×24, black on transparent, so they can be tinted. SDF icons with `icon-color`, pre-rendered variants, or HTML markers — your call; use the design's hex values.
 - Trail behind a marker shows only the path travelled so far in the current lap: grows as it moves, shortens on rewind, clears on stop and when the lap loops. Off by default except for the selected track; a "Show all trails" toggle turns them on for every visible track.
-- Altitude visible on the map, as in the design's marker labels (the Labels chips that toggle them are optional)
+- Altitude visible on the map, as in the design's marker labels
 
 **Simulation controls**
 
