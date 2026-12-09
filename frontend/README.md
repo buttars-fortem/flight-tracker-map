@@ -1,12 +1,12 @@
 # Flight Track Map — frontend starter
 
-A client-only SvelteKit starter for the [Flight Track Map exercise](https://github.com/buttars-fortem/flight-tracker-map/blob/main/INSTRUCTIONS.md): Tailwind, shadcn-svelte, MapLibre, a proxy to the backend, and a page with an empty map. Read the instructions before you write any code.
+A client-only SvelteKit starter for the Flight Track Map exercise: Tailwind, shadcn-svelte, MapLibre, a proxy to the backend, and a page with an empty map. Read [INSTRUCTIONS.md](../INSTRUCTIONS.md) before you write any code.
 
 ## Prerequisites
 
 - Node 26.13.1 (`nvm use` reads `.nvmrc`)
 - pnpm (npm or yarn work too; delete `pnpm-lock.yaml` first if you switch)
-- The exercise backend, running on port 3000: `cd backend && pnpm install && pnpm start` in the exercise repo
+- The backend, running on port 3000: `cd ../backend && pnpm install && pnpm start`
 
 ## Run
 
@@ -30,14 +30,10 @@ The backend must be running on port 3000. The dev server proxies `/api` and `/ws
 
 shadcn-svelte components live in `src/lib/components/ui/`. Add more with `pnpm dlx shadcn-svelte@latest add <name>`.
 
-This is SvelteKit 3: import from `src/lib` with `#lib/...` (for example `#lib/components/ui/button/index.js`). The old `$lib` alias no longer exists.
+Import from `src/lib` with `#lib/...` (for example `#lib/components/ui/button/index.js`). This is SvelteKit 3, which has no `$lib` alias.
 
 The four classification icons are in `static/icons/` and served at `/icons/<classification>.svg`.
 
-## Exercise docs
+## Your plan and README
 
-Copy the exercise's `INSTRUCTIONS.md` to `docs/INSTRUCTIONS.md` and its `backend/README.md` to `docs/backend.md`. `CLAUDE.md` tells Claude Code to read both before writing code.
-
-## Your plan
-
-Put your plan in `docs/plan/` and commit it before your first feature commit.
+Write your plan in [`PLAN.md`](../PLAN.md) at the repo root, or have Claude write it, and commit it before your first feature commit. When you deliver, have Claude replace this README with yours; [INSTRUCTIONS.md](../INSTRUCTIONS.md#deliver) says what it should cover.

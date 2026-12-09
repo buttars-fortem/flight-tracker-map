@@ -35,8 +35,8 @@
 		<p>
 			This is your starting point. The backend must be running on port 3000; <code>/api</code> and
 			<code>/ws</code> are proxied from this dev server. Read the exercise instructions before you
-			write any code, then write your plan in <code>docs/plan/</code> and commit it. Replace this card
-			with your app.
+			write any code, then write your plan in <code>PLAN.md</code> at the repo root (or have Claude write
+			it) and commit it. Replace this card with your app.
 		</p>
 		<Button href={EXERCISE_URL} target="_blank" rel="noreferrer">Read the instructions</Button>
 		<p class="text-muted-foreground">

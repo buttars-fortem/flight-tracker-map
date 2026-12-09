@@ -18,6 +18,17 @@ Update this checklist as you go: tick each item when it's done and committed. Wh
 
 The first five are yours to tick. The two marked Manual are mine; leave them unticked and I'll do them.
 
+## Overrides
+
+These take precedence over anything in the spec below:
+
+- Candidates work in a private copy of the whole repo, and all their code goes in `frontend/`.
+- The candidate's plan goes in `PLAN.md` at the repo root, which ships with headings for what to cover. There is no `frontend/docs/plan/`.
+- The repo has a single `CLAUDE.md`, at the root, written for the candidate's agent. There is no `frontend/CLAUDE.md`. Maintainer notes are in `docs/maintaining.md`.
+- shadcn-svelte uses the default Vega preset (neutral base color); version 1.8.2 has no Slate. Imports use `#lib`, since SvelteKit 3 has no `$lib`.
+- Track ids are `TRK-01` … `TRK-50`, matching the design. Pin `@sveltejs/kit` to `^3.5.2`, and exclude `maplibre-gl` from Vite's dependency pre-bundling so its worker loads.
+- The classification icons in `frontend/static/icons/` come from the design's `ClassGlyph` component.
+
 ## Task
 
 Build the scaffolding for a frontend hiring exercise in this repo. Candidates will clone this repo, run the backend, copy the frontend starter into their own repo, and implement a UI against the backend from a design file. Build exactly what's specified below, nothing more: the backend is complete and off-limits to candidates, and the frontend is deliberately bare so the exercise starts at "connect to the stream."

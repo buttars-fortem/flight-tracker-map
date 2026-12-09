@@ -1,6 +1,6 @@
 # Flight Track Map — frontend exercise
 
-A take-home exercise for frontend candidates. You get a running backend that simulates flight tracks and streams them over a WebSocket, a pen.dev design, and a bare SvelteKit starter. You build the frontend.
+A coding exercise for frontend candidates. You get a running backend that simulates flight tracks and streams them over a WebSocket, a pen.dev design, and a bare SvelteKit starter. You build the frontend.
 
 **Candidates: read [INSTRUCTIONS.md](INSTRUCTIONS.md) first.** Everything below is about running what's here.
 
@@ -10,11 +10,11 @@ A take-home exercise for frontend candidates. You get a running backend that sim
 | --- | --- | --- |
 | `INSTRUCTIONS.md` | The exercise: what to build, how we evaluate it, how to deliver | Candidates read it |
 | `backend/` | Standalone Node app: simulation, REST API, WebSocket stream. Complete. | Nobody modifies it |
-| `frontend/` | Bare client-only SvelteKit starter: Tailwind, shadcn-svelte, MapLibre, proxy to the backend, an empty map | Candidates copy it into their own repo and build from it |
+| `frontend/` | Bare client-only SvelteKit starter: Tailwind, shadcn-svelte, MapLibre, proxy to the backend, an empty map | Candidates build in it |
 | `ux/flight-track-map.pen` | The design, in pen.dev format | Candidates implement it (and may improve it) |
-| `docs/build-prompt.md` | The Claude Code prompt that built `backend/` and `frontend/`, with a progress checklist | Maintainers |
-| `docs/design-plan.md` | The plan the design file was built from, with as-built notes | Maintainers |
-| `CLAUDE.md`, `frontend/CLAUDE.md` | Context for Claude Code: repo rules here, stack facts in the starter | Both |
+| `PLAN.md` | Your implementation plan, with headings for what to cover | Candidates write it |
+| `CLAUDE.md` | Context for Claude Code (or another agent): what to read, where to work, the stack rules | Candidates' agents read it |
+| `docs/maintaining.md`, `docs/build-prompt.md`, `docs/design-plan.md` | How the repo is maintained, the spec that built `backend/` and `frontend/`, and the plan behind the design | Maintainers |
 
 ## Prerequisites
 
@@ -75,15 +75,16 @@ When you begin the exercise you have:
 - A backend that is already running the simulation and will stream to you the moment you connect
 - A starter that already builds, runs, renders a map, and reaches the backend — scaffolding is done
 - A design to implement, readable by Claude Code through the Pencil MCP
-- A `docs/plan/` folder in the starter, holding only a README, which is where your plan goes before your first feature commit
+- A `PLAN.md` at the repo root, with headings for what to cover, where your plan goes (written by you or by Claude) before your first feature commit
 - The four classification icons from the design in `frontend/static/icons/`
+- A `CLAUDE.md` that points Claude Code at the instructions, the backend contract, and the design
 
-Copy the contents of `frontend/`, dotfiles included, into your own repo and start there. Also copy `INSTRUCTIONS.md` to `docs/INSTRUCTIONS.md` and `backend/README.md` to `docs/backend.md` in your repo, so Claude Code has the exercise and the backend contract in front of it. Don't fork this repo.
+Work in a private copy of this whole repo, with its structure as it is; all your code goes in `frontend/`. A GitHub fork of a public repo can't be private, so don't fork. Clone it and push it to a new private repo instead (see the Setup section of [INSTRUCTIONS.md](INSTRUCTIONS.md#setup)).
 
-## Maintainers: rebuilding
+## Maintainers
 
-`docs/build-prompt.md` is the spec that built `backend/` and `frontend/`. Its checklist says whether the repo is ready to send to candidates, and its Verify section lists the checks to run before tagging a new version.
+See [`docs/maintaining.md`](docs/maintaining.md). `docs/build-prompt.md` is the spec that built `backend/` and `frontend/`; its Verify section lists the checks to run before tagging a new version.
 
 ## License
 
-Proprietary. Candidates may clone it, copy `frontend/` into their own private repo, and share that repo privately with Fortem for review — nothing else. See [LICENSE](LICENSE).
+Proprietary. Candidates may clone it, keep a private copy to complete the exercise, and share that copy privately with Fortem for review — nothing else. See [LICENSE](LICENSE).

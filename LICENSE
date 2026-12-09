@@ -8,10 +8,9 @@ Fortem to complete the hiring exercise described in INSTRUCTIONS.md
 ("Candidates") to:
 
   1. clone and run this repository on their own equipment;
-  2. copy the contents of the frontend/ directory into a private
-     repository they control and modify it as needed to complete the
-     exercise;
-  3. share that private repository, including those copied and modified
+  2. keep a copy of this repository in a private repository they control
+     and modify it as needed to complete the exercise;
+  3. share that private repository, including its copied and modified
      contents, with Fortem so that Fortem can review it.
 
 Candidates may not make that repository, or any part of this repository,

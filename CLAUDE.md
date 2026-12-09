@@ -1,27 +1,40 @@
-# Flight Track Map exercise repo
+# Flight Track Map exercise
 
-This is a hiring exercise for frontend candidates. Candidates clone it, run `backend/`, copy `frontend/` into their own repo, and implement the design in `ux/flight-track-map.pen` against the backend's WebSocket stream. `INSTRUCTIONS.md` is what they read; `README.md` is how to run things.
+You're helping a candidate build the frontend for a hiring exercise. The repo has three parts: `backend/` (a finished server, don't modify it), `frontend/` (a bare SvelteKit starter, where all the work goes), and `ux/flight-track-map.pen` (the design).
 
-## Layout
+## Read first
 
-- `INSTRUCTIONS.md` — the exercise. Edit only when the exercise itself changes.
-- `README.md` — how to run the backend and the whole system.
-- `backend/` — complete Node app: simulation, REST, WebSocket. Built from `docs/build-prompt.md`.
-- `frontend/` — bare client-only SvelteKit starter. Built from `docs/build-prompt.md`.
-- `ux/flight-track-map.pen` — the design. Open with pen.dev; read with the `pencil` MCP.
-- `docs/build-prompt.md` — the spec that builds `backend/` and `frontend/`, with a progress checklist at the top. Its status line says whether the repo is ready to send.
-- `docs/design-plan.md` — the plan the design file was built from, with as-built deviations.
+- `INSTRUCTIONS.md` — the exercise: what to build, which design states are required, what to avoid. Read all of it before writing code.
+- `backend/README.md` — the backend contract: REST endpoints and the exact `snapshot` and `tick` messages. When the design and this file disagree, this file wins.
+- The design, through the `pencil` MCP. Its Foundations page holds the reusable components; its Screens page shows one page in 45 numbered states.
 
-## Rules
+## Approach
 
-- `frontend/` must contain nothing that solves the exercise: no WebSocket client, no app state, no panels, no interpolation helpers, no example components beyond the empty map and the instructional card. If a change would make the exercise easier, it doesn't belong in the starter.
-- `backend/` is the contract. Any change to its REST or WebSocket behavior must be mirrored in `backend/README.md` and in the "The backend" section of `INSTRUCTIONS.md`.
-- Don't modify `ux/` from here. Design changes happen in pen.dev.
-- Node 26.13.1, pnpm, TypeScript, Svelte 5 runes only. Prettier + ESLint in both packages.
-- Before tagging a new version, run every check under "Verify" in `docs/build-prompt.md`.
+- All code goes in `frontend/`. Never modify `backend/`.
+- Ignore the root `docs/` folder; it's for the exercise's maintainers.
+- The plan lives in `PLAN.md` at the repo root. The candidate may write it or ask you to; if you write it, use its headings. Either way, keep it in step with the work as plans and design decisions change, adding to what the candidate wrote rather than rewriting it.
+- At the end, write `frontend/README.md` as the candidate's README (see "Deliver" in `INSTRUCTIONS.md`).
+- Build screens 01–25 of the design; leave 26–45 (bonus), and the controls that belong to them, until asked.
+- Components first: build the Foundations components the required screens use in `frontend/src/lib/components/`, on top of shadcn-svelte, then compose the panels in `frontend/src/lib/components/panels/`. Small components take plain props; panels read app state and call its actions.
+- One app state in a `.svelte.ts` module; the server is the source of truth and the client never runs its own clock.
+
+## Frontend stack
+
+- SvelteKit 3: import from `src/lib` with `#lib/...` (for example `#lib/utils.js`). Don't use `$lib`; it fails to build.
+- `@sveltejs/adapter-static`; `ssr = false` in `src/routes/+layout.ts`. Everything runs in the browser. No `+page.server.ts`, no `+server.ts`, no `load` functions.
+- Svelte 5 runes only: `$state`, `$derived`, `$effect`, `$props`, `$bindable`. Event handlers are attributes (`onclick`), not `on:click`. Children are snippets with `{@render}`, not slots. No `export let`. No Svelte stores. Shared reactive state lives in `.svelte.ts` modules.
+- Tailwind CSS. shadcn-svelte components live in `src/lib/components/ui/`; add more with `pnpm dlx shadcn-svelte@latest add <name>` (run in `frontend/`) rather than hand-writing them.
+- `maplibre-gl`; its CSS is imported in the root layout. MapLibre coordinates are `[lng, lat]`.
+- TypeScript, Prettier, ESLint. Node 26.13.1 (`.nvmrc`). pnpm.
+
+## Backend
+
+- Must be running on port 3000. Vite proxies `/api` and `/ws` to it, so use relative URLs: `fetch('/api/...')`, `` new WebSocket(`ws://${location.host}/ws`) ``. Never hardcode `localhost:3000`.
+- WebSocket messages are JSON with a `type` of `snapshot` or `tick`. REST is for sending commands.
+- Units are metric: meters, meters per second. Heading is degrees, 0 = north, clockwise.
 
 ## Commands
 
-- Backend: `cd backend && pnpm install && pnpm start` (port 3000)
-- Frontend: `cd frontend && pnpm install && pnpm dev` (port 5173, proxies `/api` and `/ws` to 3000)
-- Watch the stream: `npx wscat -c ws://localhost:3000/ws`
+- Backend: `cd backend && pnpm install && pnpm start`
+- Frontend: `cd frontend && pnpm install && pnpm dev`
+- In `frontend/`: `pnpm check` (svelte-check), `pnpm lint`, `pnpm format`
