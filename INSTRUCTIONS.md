@@ -1,5 +1,7 @@
 # Frontend Exercise: Flight Track Map
 
+**READ THIS ENTIRE INSTRUCTIONS DOCUMENT BEFORE DOING ANYTHING, AND REVIEW THE DESIGN BEFORE YOU BEGIN TO CODE.**
+
 ## Goal
 
 Take a design and ship it. You get a pen.dev design, a running backend that simulates flight tracks and streams them over a WebSocket, and a bare SvelteKit starter. You build the frontend: a MapLibre map with the tracks on it and the panels in the design, working against the live stream.
@@ -10,6 +12,8 @@ A first pass with Claude Code takes about an hour. Plan on 3–4 hours total to 
 
 ## Setup
 
+- Create your public GitHub repo up front, before you write any code, and push as you go
+- Commit early and often: small, focused commits, one logical change each, with messages that say why. We read the history to see how you break up the work, so don't save it all for a few big commits at the end.
 - Web app only, desktop browser (latest Chrome is enough). No mobile layout, nothing native.
 - Build it with Claude Code from the terminal — any model
 - Start from `frontend/` in this repo: client-only SvelteKit, Tailwind, shadcn-svelte, `maplibre-gl`, a Vite proxy to the backend, Prettier + ESLint, and a page that renders an empty map. Copy it into your own repo and build from there. Keep it client-only: no server routes, no `load` functions.
@@ -105,12 +109,12 @@ The design shows the panels. This is the behavior it can't show.
 - `docs/plan/` committed before your first feature commit and kept honest as you go: what you'll build in what order, your state shape, what you changed in the design and why, what you cut
 - `install` then `dev` runs it cold against the backend, no other setup
 - `README.md`: prerequisites and run steps, decisions and trade-offs, and how you worked with Claude Code — how you prompted it, what it generated, what you corrected and why
-- Clean, meaningful commits — we'll read them
+- Clean, meaningful commits made as you worked, not squashed at the end — we'll read them to see how you broke the work up
 - Questions: email the same address. We'll answer anything about the backend or the design; we won't answer "how should I build X."
 
 ### Suggested order
 
-1. Copy the starter, run it against the backend, confirm the map renders; write and commit the plan
+1. Create your repo, copy the starter in, run it against the backend, confirm the map renders; write and commit the plan
 2. WebSocket client; markers moving
 3. Trails, selection, details
 4. Simulation controls
@@ -146,6 +150,7 @@ Check every one of these yourself before you send it. We will.
 
 None required. Only after the required scope is solid.
 
+- **Your own take on the design** — change the design itself to add your flair: open `ux/flight-track-map.pen` in the pen.dev app and make the edits through the Pencil MCP with Claude Code (not by hand-editing or exporting). Commit the updated `.pen` to your repo, build to it, and note what you changed and why in `docs/plan/`.
 - Follow mode (camera locks to the selected track); fit-to-bounds
 - Sortable track list; per-track show/hide independent of filters
 - Layer visibility panel — markers, trails, altitude labels, basemap labels
