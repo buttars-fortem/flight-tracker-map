@@ -105,7 +105,7 @@ The design shows the panels. This is the behavior it can't show.
 
 ## Deliver
 
-- Your frontend in its own public GitHub repo (the starter copied in, not a fork of this one). Email the URL to **[TODO: name, email]**.
+- Your frontend in its own public GitHub repo (the starter copied in, not a fork of this one). Email the URL to Buttars at **[brandon.buttars@fortemtech.com](mailto:brandon.buttars@fortemtech.com)**.
 - `docs/plan/` committed before your first feature commit and kept honest as you go: what you'll build in what order, your state shape, what you changed in the design and why, what you cut
 - `install` then `dev` runs it cold against the backend, no other setup
 - `README.md`: prerequisites and run steps, decisions and trade-offs, and how you worked with Claude Code — how you prompted it, what it generated, what you corrected and why
