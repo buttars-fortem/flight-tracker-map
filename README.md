@@ -31,7 +31,9 @@ pnpm install
 pnpm start
 ```
 
-Listens on `http://localhost:3000`. REST under `/api`, WebSocket at `/ws`. Override the port with `PORT=3001 pnpm start`. The full API and message contract is in [`backend/README.md`](backend/README.md).
+Listens on `http://localhost:3000`. REST under `/api`, WebSocket at `/ws`. Override the port with `PORT=3001 pnpm start`, but the frontend's dev proxy expects 3000, so leave it unless you also change `frontend/vite.config.ts`. The full API and message contract is in [`backend/README.md`](backend/README.md).
+
+Speed, tick rate, track count and saved filters persist in `backend/data/settings.json` across restarts. Delete that file and restart to reset to the defaults (1×, 4 Hz, 24 tracks, no filters).
 
 Quick check that it's alive:
 
@@ -39,7 +41,7 @@ Quick check that it's alive:
 npx wscat -c ws://localhost:3000/ws
 ```
 
-You should see a `snapshot` message, then `tick` messages four times a second.
+You should see a `snapshot` message, then `tick` messages at the configured tick rate (four a second by default).
 
 ## Run the whole system
 
@@ -64,13 +66,14 @@ When you begin the exercise you have:
 - A backend that is already running the simulation and will stream to you the moment you connect
 - A starter that already builds, runs, renders a map, and reaches the backend — scaffolding is done
 - A design to implement, readable by Claude Code through the Pencil MCP
-- An empty `docs/plan/` folder in the starter, which is where your plan goes before your first feature commit
+- A `docs/plan/` folder in the starter, holding only a README, which is where your plan goes before your first feature commit
+- The four classification icons from the design in `frontend/static/icons/`
 
-Copy `frontend/` into your own repo and start there. Don't fork this repo.
+Copy the contents of `frontend/`, dotfiles included, into your own repo and start there. Don't fork this repo.
 
-## If `backend/` or `frontend/` aren't here yet
+## Maintainers: rebuilding
 
-They haven't been built. `docs/build-prompt.md` is the complete spec: open Claude Code at the root of this repo, paste that file, and it builds both, runs the verification checks, and updates its own progress checklist. The checklist at the top of that file says whether the repo is ready to send to candidates.
+`docs/build-prompt.md` is the spec that built `backend/` and `frontend/`. Its checklist says whether the repo is ready to send to candidates, and its Verify section lists the checks to run before tagging a new version.
 
 ## License
 

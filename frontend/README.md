@@ -6,7 +6,7 @@ A client-only SvelteKit starter for the [Flight Track Map exercise](https://gith
 
 - Node 26.13.1 (`nvm use` reads `.nvmrc`)
 - pnpm (npm or yarn work too; delete `pnpm-lock.yaml` first if you switch)
-- The exercise backend, running on port 3000
+- The exercise backend, running on port 3000: `cd backend && pnpm install && pnpm start` in the exercise repo
 
 ## Run
 
@@ -29,6 +29,10 @@ The backend must be running on port 3000. The dev server proxies `/api` and `/ws
 ## Adding components
 
 shadcn-svelte components live in `src/lib/components/ui/`. Add more with `pnpm dlx shadcn-svelte@latest add <name>`.
+
+This is SvelteKit 3: import from `src/lib` with `#lib/...` (for example `#lib/components/ui/button/index.js`). The old `$lib` alias no longer exists.
+
+The four classification icons are in `static/icons/` and served at `/icons/<classification>.svg`.
 
 ## Your plan
 

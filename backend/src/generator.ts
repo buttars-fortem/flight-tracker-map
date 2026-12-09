@@ -162,7 +162,7 @@ function createTrack(random: Random, index: number): Track {
 	const baseSpeed = round(between(random, ...speed), 1);
 
 	return {
-		id: `TRK-${String(index + 1).padStart(3, '0')}`,
+		id: `TRK-${String(index + 1).padStart(2, '0')}`,
 		classification,
 		threat,
 		waypoints,

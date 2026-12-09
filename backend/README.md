@@ -21,7 +21,7 @@ REST      http://localhost:3000/api
 WebSocket ws://localhost:3000/ws
 ```
 
-Override the port with `PORT=3001 pnpm start`.
+Override the port with `PORT=3001 pnpm start`. The frontend starter's dev proxy expects 3000, so change its `vite.config.ts` too if you do.
 
 Watch the stream:
 
@@ -43,7 +43,7 @@ Other scripts: `pnpm check` (type-check), `pnpm lint`, `pnpm format`.
 - `trackCount` can be changed only while `stopped`. Changing it regenerates the tracks and broadcasts a new `snapshot` to every client.
 - Tracks are deterministic: a given track count always produces the same tracks. Track `i` is the same in every set that contains it.
 - Each track loops its closed waypoint path (the last waypoint connects back to the first) at a constant `baseSpeed`. `lapDuration` is the time one lap takes; `progress` is how far through the current lap the track is. Laps are independent of the 120 s wrap.
-- `speed`, `tickRate`, `trackCount` and `filters` are saved to `data/settings.json` and restored on restart. `status`, `simTime` and the tracks are not.
+- `speed`, `tickRate`, `trackCount` and `filters` are saved to `data/settings.json` and restored on restart. `status`, `simTime` and the tracks are not. Delete `data/settings.json` and restart to go back to the defaults.
 
 ### Values
 
@@ -55,6 +55,7 @@ Other scripts: `pnpm check` (type-check), `pnpm lint`, `pnpm format`.
 | `tickRate`                   | ticks per second: `1` · `4` · `10` · `16` (default `4`)                 |
 | `trackCount`                 | integer 1–50 (default `24`)                                             |
 | `filters`                    | any JSON object (default `{}`); the server stores it and never reads it |
+| `id`                         | `"TRK-01"` … `"TRK-50"`, stable for a given track number                |
 | `classification`             | `"drone"` · `"plane"` · `"bird"` · `"unknown"`                          |
 | `threat`                     | `"threat"` · `"unknown"` · `"friendly"`                                 |
 | `altitude`                   | meters above ground; one value per track                                |
@@ -130,7 +131,7 @@ A real `snapshot`, after a client had saved some filters, with `tracks` cut to t
 	"filters": { "classification": ["drone"] },
 	"tracks": [
 		{
-			"id": "TRK-001",
+			"id": "TRK-01",
 			"classification": "drone",
 			"threat": "threat",
 			"waypoints": [
@@ -150,7 +151,7 @@ A real `snapshot`, after a client had saved some filters, with `tracks` cut to t
 			"lapDuration": 315.662
 		},
 		{
-			"id": "TRK-002",
+			"id": "TRK-02",
 			"classification": "plane",
 			"threat": "unknown",
 			"waypoints": [
@@ -200,7 +201,7 @@ A real `tick`, the one that followed the snapshot above, with `tracks` cut to tw
 	"simTime": 59.135,
 	"tracks": [
 		{
-			"id": "TRK-001",
+			"id": "TRK-01",
 			"lat": 40.364463,
 			"lon": -111.766225,
 			"altitude": 242,
@@ -209,7 +210,7 @@ A real `tick`, the one that followed the snapshot above, with `tracks` cut to tw
 			"progress": 0.1873
 		},
 		{
-			"id": "TRK-002",
+			"id": "TRK-02",
 			"lat": 40.331071,
 			"lon": -111.750385,
 			"altitude": 1789,

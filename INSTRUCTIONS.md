@@ -16,10 +16,11 @@ A first pass with Claude Code takes about an hour. Plan on 3–4 hours total to 
 - Commit early and often: small, focused commits, one logical change each, with messages that say why. We read the history to see how you break up the work, so don't save it all for a few big commits at the end.
 - Web app only, desktop browser (latest Chrome is enough). No mobile layout, nothing native.
 - Build it with Claude Code from the terminal — any model
-- Start from `frontend/` in this repo: client-only SvelteKit, Tailwind, shadcn-svelte, `maplibre-gl`, a Vite proxy to the backend, Prettier + ESLint, and a page that renders an empty map. Copy it into your own repo and build from there. Keep it client-only: no server routes, no `load` functions.
+- Start from `frontend/` in this repo: client-only SvelteKit, Tailwind, shadcn-svelte, `maplibre-gl`, a Vite proxy to the backend, Prettier + ESLint, and a page that renders an empty map. Copy its contents, dotfiles included (`.nvmrc`, `.gitignore`, `.prettierignore`), into your own repo and build from there. Keep it client-only: no server routes, no `load` functions.
+- The starter is on SvelteKit 3, which replaced the `$lib` alias with `#lib` (Node subpath imports): `import { cn } from '#lib/utils.js'`. `$lib` imports fail to build.
 - Node 26.13.1 (`.nvmrc` is in the starter); npm, pnpm, or yarn — your choice; the starter ships with pnpm, so delete `pnpm-lock.yaml` if you switch, and commit your lockfile
 - Svelte 5 runes (`$state`, `$derived`, `$effect`, `$props`); no stores, no `export let`, no `on:` directives
-- Build panels from shadcn-svelte components (`shadcn-svelte@latest add <name>`), not hand-rolled markup
+- Build panels from shadcn-svelte components (`pnpm dlx shadcn-svelte@latest add <name>`), not hand-rolled markup
 - Metric units everywhere: meters and meters per second
 
 ## The design
@@ -34,7 +35,7 @@ In this repo under `backend/`. From that folder, install and start with your pac
 
 **It sends you** (WebSocket at `/ws`, JSON with a `type` field):
 
-- `snapshot` on connect, and again whenever the track set regenerates: `status`, `simTime`, `speed`, `tickRate`, `trackCount`, saved `filters`, and every track's definition — `id`, `classification` (`drone` | `plane` | `bird` | `unknown`), `threat` (`threat` | `unknown` | `friendly`), `waypoints`, `altitude` (m), `baseSpeed` (m/s)
+- `snapshot` on connect, and again whenever the track set regenerates: `status`, `simTime`, `speed`, `tickRate`, `trackCount`, saved `filters`, and every track's definition — `id` (`TRK-01` … `TRK-50`), `classification` (`drone` | `plane` | `bird` | `unknown`), `threat` (`threat` | `unknown` | `friendly`), `waypoints` (`{ lat, lon }`, a closed loop), `altitude` (m), `baseSpeed` (m/s), `lapDuration` (s)
 - `tick` at the configured tick rate (1 / 4 / 10 / 16 Hz, default 4), in every status: `status`, `simTime`, and each track's live `lat`, `lon`, `altitude`, `speed`, `heading` (degrees, 0 = north, clockwise), `progress` (0–1 through its current lap)
 
 **You tell it** (REST under `/api`, JSON):
@@ -46,7 +47,8 @@ In this repo under `backend/`. From that folder, install and start with your pac
 | `PUT /api/simulation/speed` | 0.5 / 1 / 2 / 4 |
 | `PUT /api/simulation/tick-rate` | 1 / 4 / 10 / 16 |
 | `PUT /api/settings/track-count` | 1–50; rejected with 409 unless stopped; regenerates the tracks |
-| `PUT /api/settings/filters` | Save your filter state so it survives a reload |
+| `PUT /api/settings/filters` | Save your filter state (any JSON object) so it survives a reload |
+| `GET /api/state` | The current state, shaped like a `snapshot` |
 
 The server is the source of truth. It owns the clock; the sim runs 120 s and wraps. The client never runs a clock of its own — it renders what the stream says, and sends commands.
 
@@ -63,7 +65,7 @@ The design shows the panels. This is the behavior it can't show.
 **Map**
 
 - Centered on `40.347600, -111.758776` (MapLibre takes `[lng, lat]`), zoom and compass controls
-- One marker per track: icon by classification, rotated to heading, colored by threat — `threat` red, `unknown` gold, `friendly` blue. The four classification glyphs from the design are in `frontend/static/icons/`, monochrome so they can be tinted. SDF icons with `icon-color`, pre-rendered variants, or HTML markers — your call; use the design's hex values.
+- One marker per track: icon by classification, rotated to heading, colored by threat — `threat` red, `unknown` gold, `friendly` blue. The four classification glyphs from the design are in `frontend/static/icons/` (served at `/icons/drone.svg`, `/icons/plane.svg`, `/icons/bird.svg`, `/icons/unknown.svg`): 24×24, black on transparent, so they can be tinted. SDF icons with `icon-color`, pre-rendered variants, or HTML markers — your call; use the design's hex values.
 - Trail behind a marker shows only the path travelled so far in the current lap: grows as it moves, shortens on rewind, clears on stop and when the lap loops. Off by default except for the selected track; a "Show all trails" toggle turns them on for every visible track.
 - Altitude visible on the map — follow the design
 
