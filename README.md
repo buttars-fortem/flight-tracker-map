@@ -86,4 +86,4 @@ Copy the contents of `frontend/`, dotfiles included, into your own repo and star
 
 ## License
 
-Proprietary. Candidates may clone it, copy `frontend/` into their own repo, and publish that repo for review — nothing else. See [LICENSE](LICENSE).
+Proprietary. Candidates may clone it, copy `frontend/` into their own private repo, and share that repo privately with Fortem for review — nothing else. See [LICENSE](LICENSE).

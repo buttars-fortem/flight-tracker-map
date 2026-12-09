@@ -8,11 +8,11 @@ Take a design and ship it. You get a pen.dev design, a running backend that simu
 
 Do all of the work with Claude Code from the terminal: the code, the components, fixes, refactors, and the edits to your docs. Your job is to plan, prompt, review, and correct, not to type the implementation yourself. That's the point, and the time estimate below assumes it. What we want to see is how you take a design to working software with Claude Code in the loop: your plan, how you steer it, what it gets wrong and how you catch it, and the judgment you add on top. If you have time and see a way to make the design better, do it — and tell us why.
 
-**Time.** We assume you run Claude Code in auto mode: you prompt it, and it works through the edits and commands on its own without you approving each step or tending it. Expect 1.5–3 hours end to end for the required scope, implementing the design as it is: the low end if you're comfortable with Claude Code and the stack, the high end if Claude Code, pen.dev, or MapLibre is new to you. Much of that is Claude working. Your hands-on time (setting up, prompting, reviewing what it built, and running the checks) should be about 1–2 hours. We won't judge you on how long it took. Review is the part we care about most, so spend your time there rather than cutting it short. Changing the design and the bonus items are optional: if you're short on time, skip them and note in your plan what you would have done. You have one week from receiving this. Required scope first; flair and bonuses after.
+**Time.** We assume you run Claude Code in auto mode: you prompt it, and it works through the edits and commands on its own without you approving each step or tending it. Expect 1.5–3 hours end to end for the required scope, implementing the design as it is: the low end if you're comfortable with Claude Code and the stack, the high end if Claude Code, pen.dev, or MapLibre is new to you. Much of that is Claude working. Your hands-on time (setting up, prompting, reviewing what it built, and running the checks) should be about 1–2 hours. We won't judge you on how long it took. Review is the part we care about most, so spend your time there rather than cutting it short. Changing the design and the bonus items are optional: if you're short on time, skip them and note in your plan what you would have done. Send it back as soon as you can. Required scope first; flair and bonuses after.
 
 ## Setup
 
-- Create your public GitHub repo up front, before you write any code, and push as you go
+- Create a **private** GitHub repo up front, before you write any code, add `brandonbuttars` as a collaborator (Settings → Collaborators), and push as you go
 - Commit early and often: small, focused commits, one logical change each, with messages that say why. We read the history to see how you break up the work, so don't save it all for a few big commits at the end.
 - Web app only, desktop browser (latest Chrome is enough). No mobile layout, nothing native.
 - Build everything with Claude Code from the terminal — any model. If you fix something by hand, say so in your README and why Claude couldn't.
@@ -148,7 +148,7 @@ The design shows the panels. This is the behavior it can't show.
 
 ## Deliver
 
-- Your frontend in its own public GitHub repo (the starter copied in, not a fork of this one). Email the URL to Buttars at **[brandon.buttars@fortemtech.com](mailto:brandon.buttars@fortemtech.com)**.
+- Your frontend in its own private GitHub repo (the starter copied in, not a fork of this one), with `brandonbuttars` added as a collaborator. Keep it private; please don't publish your solution. When it's ready, email Buttars at **[brandon.buttars@fortemtech.com](mailto:brandon.buttars@fortemtech.com)** with the repo URL, since a GitHub invite alone doesn't tell us you're done.
 - `docs/plan/` committed before your first feature commit and kept honest as you go: what you'll build in what order, your state shape, what you changed in the design and why, what you cut
 - `install` then `dev` runs it cold against the backend, no other setup
 - `README.md`: the AI tool and model you used, prerequisites and run steps, decisions and trade-offs, and how you worked with Claude Code — how you prompted it, what it generated, what you corrected and why
