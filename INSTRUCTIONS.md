@@ -12,7 +12,7 @@ Take a design and ship it. You get a pen.dev design, a running backend that simu
 
 Do all of the work with Claude Code from the terminal: the code, the components, fixes, refactors, and the edits to your docs. Your job is to plan, prompt, review, and correct, not to type the implementation yourself. That's the point, and the time estimate below assumes it. What we want to see is how you take a design to working software with Claude Code in the loop: your plan, how you steer it, what it gets wrong and how you catch it, and the judgment you add on top. If you have time and see a way to make the design better, do it — and tell us why.
 
-**Time.** We assume you run Claude Code in auto mode: you prompt it, and it works through the edits and commands on its own without you approving each step or tending it. Expect 1.5–3 hours end to end for the required scope, implementing the design as it is: the low end if you're comfortable with Claude Code and the stack, the high end if Claude Code, pen.dev, or MapLibre is new to you. Much of that is Claude working. Your hands-on time (setting up, prompting, reviewing what it built, and running the checks) should be about 1–2 hours. We won't judge you on how long it took. Review is the part we care about most, so spend your time there rather than cutting it short. Changing the design and the bonus items are optional: if you're short on time, skip them and note in your plan what you would have done. Send it back as soon as you can. Required scope first; flair and bonuses after.
+**Time.** We assume you run Claude Code in auto mode: you prompt it, and it works through the edits and commands on its own without you approving each step or tending it. Expect 1.5–3 hours end to end for the required scope, implementing the design as it is: the low end if you're comfortable with Claude Code and the stack, the high end if Claude Code, pen.dev, or MapLibre is new to you. Much of that is Claude working. Your hands-on time (setting up, prompting, reviewing what it built, and running the checks) should be about 1–2 hours. We won't judge you on how long it took. Review is the part we care about most, so spend your time there rather than cutting it short. Changing the design and the bonus items are optional: if you're short on time, skip them and note in your plan what you would have done. Send it back when you're done. Required scope first; flair and bonuses after.
 
 ## Setup
 
@@ -40,7 +40,7 @@ To connect it:
 3. In pen.dev, enable **Claude Code CLI** under **Settings → MCP**.
 4. Start (or restart) Claude Code and run `/mcp` to confirm `pencil` is connected.
 
-The free plan allows 5 days a month of designing with an agent, and each day Claude Code uses the MCP counts as one (calls on that day are unlimited). That's plenty for this exercise, but don't spread design reading across the whole week: have Claude read the design early, in one or two sessions, and capture what it learns in your plan.
+The free plan allows 5 days a month of designing with an agent, and each day Claude Code uses the MCP counts as one (calls on that day are unlimited). That's plenty for this exercise, but don't spread design reading across many days: have Claude read the design early, in one or two sessions, and capture what it learns in your plan.
 
 Match the design's structure, layout, and behavior; pixel-perfect isn't required. Implementing it as it is is a complete answer. If you have time to make it yours and see an improvement — better hierarchy, a clearer interaction, motion that helps, a detail the design missed — make it, and note what you changed and why in your plan. Where the design is silent, make a sensible call and note that too. We'd rather see your taste than a tracing.
 
@@ -180,6 +180,7 @@ Check every one of these yourself before you send it. We will.
 - [ ] Scrub backward: trails shorten. Stop: trails clear, time reads 0, selection clears.
 - [ ] Select a track from the map, then deselect from the list, then the reverse; details panel updates live while selected; everything else at 0.5 opacity
 - [ ] Filter to one classification, wait, clear the filter: hidden tracks reappear where they are now, not at their start
+- [ ] Follow a track: the camera stays on it as it moves, and dragging the map releases it. Sort the list and hide a row: both hold across ticks, and the hidden track keeps advancing.
 - [ ] Reload the page: saved filters come back
 - [ ] Edit and save a component five times: the Network tab shows one open WebSocket, not six
 - [ ] `docs/plan/` was committed before the first feature commit and reflects what actually shipped, including design changes
