@@ -24,6 +24,7 @@ Do all of the work with Claude Code from the terminal, in auto mode. Claude writ
 - `PLAN.md` and `README.md` — your plan and your write-up. Both start as templates.
 - `CLAUDE.md` — context for Claude Code: what to read, where to work, the stack rules.
 - `docs/` — notes for the exercise's maintainers; you can ignore it.
+- `LICENSE` — what you may do with this repo: keep a private copy to complete the exercise and share it with us, never public.
 
 ## Setup
 

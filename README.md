@@ -14,7 +14,7 @@ cd backend && pnpm install && pnpm start
 cd frontend && pnpm install && pnpm dev
 ```
 
-Open the URL Vite prints (normally `http://localhost:5173`). The backend must be on port 3000; the frontend proxies `/api` and `/ws` to it.
+Open the URL Vite prints (normally `http://localhost:5173`). The backend must be on port 3000; the frontend proxies `/api` and `/ws` to it. On a fresh copy you'll see a map with zoom and compass controls, and a card that says whether the backend is reachable.
 
 ## Tool and model
 
