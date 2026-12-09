@@ -20,7 +20,7 @@ A take-home exercise for frontend candidates. You get a running backend that sim
 
 - Node 26.13.1 — `nvm use` picks it up from `.nvmrc` in each package
 - A package manager: pnpm is what the repo ships with; npm or yarn work too (delete `pnpm-lock.yaml` first if you switch)
-- The [pen.dev desktop app](https://www.pen.dev/) to open the design
+- The [pen.dev desktop app](https://www.pen.dev/downloads) to open the design (the free plan is enough)
 - Claude Code, with the Pencil MCP (`pencil`) connected so it can read the design — see INSTRUCTIONS.md
 
 ## Run the backend

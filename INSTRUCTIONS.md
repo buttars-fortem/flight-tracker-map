@@ -26,7 +26,16 @@ A first pass with Claude Code takes about an hour. Plan on 3–4 hours total to 
 
 ## The design
 
-`ux/flight-track-map.pen`. Download the pen.dev desktop app from [pen.dev](https://www.pen.dev/) to open it. pen.dev provides a Pencil MCP server that lets Claude Code read the design directly; it's registered in Claude Code as `pencil` when the app is running (check with `/mcp`). Use it — having Claude Code read the design is the intended workflow. You can export PNGs instead, but we don't recommend it.
+`ux/flight-track-map.pen`. pen.dev provides a Pencil MCP server that lets Claude Code read the design directly. Use it — having Claude Code read the design is the intended workflow. You can export PNGs instead, but we don't recommend it.
+
+To connect it:
+
+1. Download the pen.dev desktop app from [pen.dev/downloads](https://www.pen.dev/downloads) (macOS, Windows x64, Linux). The free plan is enough: it includes the editor, local `.pen` files, and MCP access.
+2. Open `ux/flight-track-map.pen` in it. The app has to stay running with the file open while Claude Code reads it.
+3. In pen.dev, enable **Claude Code CLI** under **Settings → MCP**.
+4. Start (or restart) Claude Code and run `/mcp` to confirm `pencil` is connected.
+
+The free plan allows 5 days a month of designing with an agent, and each day Claude Code uses the MCP counts as one (calls on that day are unlimited). That's plenty for this exercise, but don't spread design reading across the whole week: have Claude read the design early, in one or two sessions, and capture what it learns in your plan.
 
 Match the design's structure, layout, and behavior; pixel-perfect isn't required. Implementing it as it is is a complete answer. If you have time to make it yours and see an improvement — better hierarchy, a clearer interaction, motion that helps, a detail the design missed — make it, and note what you changed and why in your plan. Where the design is silent, make a sensible call and note that too. We'd rather see your taste than a tracing.
 
