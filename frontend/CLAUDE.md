@@ -12,7 +12,7 @@ If either doc is missing, ask for it; they come from the exercise repo (`INSTRUC
 
 ## Approach
 
-- Build screens 01–25 of the design except 16 and 20; leave those and 26–45 (bonus), and the controls that belong to them, until asked.
+- Build screens 01–25 of the design; leave 26–45 (bonus), and the controls that belong to them, until asked.
 - Components first: build the Foundations components the required states use in `src/lib/components/`, on top of shadcn-svelte, then compose the panels in `src/lib/components/panels/`. Small components take plain props; panels read app state and call its actions.
 - One app state in a `.svelte.ts` module; the server is the source of truth and the client never runs its own clock.
 

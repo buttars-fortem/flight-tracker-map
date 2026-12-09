@@ -55,9 +55,9 @@ The purpose is that each design state becomes data, not markup. Once a panel tak
 
 Keep the two levels separate. Small components (badges, glyphs, rows, tiles, the panel frame) take plain props and know nothing about the app. The panels read app state and call its actions directly, and pass plain values down to the small components. App state never gets threaded through layers of props.
 
-**Which states to build.** Build screens **01–25**, except **16** (follow mode) and **20** (sortable list and per-track hide). Everything else (16, 20, and 26–45, including the dark theme) is bonus.
+**Which states to build.** Build screens **01–25**. Screens 26–45 (map tools, panel layout, and the dark theme) are bonus.
 
-**Controls you see but don't need.** Screens 01–25 also show controls that belong to bonus features: the eye toggle on each track row, panel drag handles and collapse buttons, the app bar's tool buttons (Panels, Layers, Basemap, Polygons, Theme, Performance, Fullscreen), the fit-to-bounds control, and the Follow and Center buttons in the Details panel. Leave them out or render them inactive; they only need to work if you build that bonus.
+**Controls you see but don't need.** Screens 01–25 also show controls that belong to bonus features: panel drag handles and collapse buttons, and the app bar's tool buttons (Panels, Layers, Basemap, Polygons, Theme, Performance, Fullscreen). Leave them out or render them inactive; they only need to work if you build that bonus.
 
 **Known quirks in the design.** Keyboard shortcut hints, like `⇧⌘A` in the tick-rate menu, belong to the keyboard-access bonus. The info toasts in screens 08 and 19 show a Retry button; only failed commands need one. The diagram in screen 25 writes the tick's time as `time`; the real field is `simTime`. When the design and `backend/README.md` disagree, the README wins.
 
@@ -120,8 +120,10 @@ The design shows the panels. This is the behavior it can't show.
 
 - Click a marker or a list row to select; both views reflect it. Click it again, or empty map, to deselect. One at a time.
 - Track list shows every track passing the filters: id, classification, threat, current speed
+- Click a column header to sort the list by it; click again to reverse. Each row's eye toggle hides that track on the map independently of the filters; a hidden track keeps advancing, and the hidden count is shown separately from the filter count.
 - Details panel shows the selected track live: id, classification, threat, altitude, speed, heading, lat/lon, progress. When nothing is selected it shows its empty state, as in the design.
 - While something is selected, every other marker (and trail, if shown) fades to 0.5 opacity
+- Follow: the Details panel's Follow button locks the camera onto the selected track and pans with it every tick; dragging the map or pressing Follow again releases it. Center pans to the track once. The fit-to-bounds control under the compass frames all visible tracks.
 - Selection clears on Stop and when the selected track gets filtered out
 
 **Don't** — these are the mistakes a first pass usually makes
@@ -194,8 +196,6 @@ Check every one of these yourself before you send it. We will.
 None required, and none needed for a strong submission. Only after the required scope is solid, and only if you have time; a solid required scope beats a rushed bonus.
 
 - **Your own take on the design** — change the design itself to add your flair: open `ux/flight-track-map.pen` in the pen.dev app and make the edits through the Pencil MCP with Claude Code (not by hand-editing or exporting). Commit the updated `.pen` to your repo, build to it, and note what you changed and why in `docs/plan/`.
-- Follow mode (camera locks to the selected track); fit-to-bounds
-- Sortable track list; per-track show/hide independent of filters
 - Layer visibility panel — markers, trails, altitude labels, basemap labels
 - Draggable panels that snap to the nearest corner on resize
 - Basemap switcher between several styles without losing tracks, trails, selection, or camera
