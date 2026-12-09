@@ -11,8 +11,8 @@ Update this checklist as you go: tick each item when it's done and committed. Wh
 - [x] Repo root files (`.gitignore`, `LICENSE`, `.nvmrc`, `frontend/static/icons/.gitkeep`) — committed
 - [x] `backend/` built — committed
 - [x] `frontend/` starter built — committed
-- [ ] All nine Verify checks pass — fixes committed
-- [ ] Handoff note printed
+- [x] All nine Verify checks pass — fixes committed
+- [x] Handoff note printed
 - [ ] Manual: classification icons exported into `frontend/static/icons/`
 - [ ] Manual: tagged `v1`
 

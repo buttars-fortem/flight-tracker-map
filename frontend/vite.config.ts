@@ -15,6 +15,9 @@ export default defineConfig({
 			adapter: adapter({ fallback: 'index.html' })
 		})
 	],
+	optimizeDeps: {
+		exclude: ['maplibre-gl']
+	},
 	server: {
 		proxy: {
 			'/api': 'http://localhost:3000',

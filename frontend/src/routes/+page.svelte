@@ -25,7 +25,7 @@
 	});
 </script>
 
-<div bind:this={container} class="fixed inset-0"></div>
+<div bind:this={container} class="h-dvh w-full"></div>
 
 <Card.Root class="absolute top-4 left-4 w-[calc(100%-2rem)] max-w-[420px]">
 	<Card.Header>
