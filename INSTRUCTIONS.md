@@ -2,6 +2,10 @@
 
 **READ THIS ENTIRE INSTRUCTIONS DOCUMENT BEFORE DOING ANYTHING, AND REVIEW THE DESIGN BEFORE YOU BEGIN TO CODE.**
 
+## Why this exercise
+
+A resume or an interview only shows part of what someone can do. Plenty of good engineers don't come across well in either, and an interview rarely shows you what a company actually builds. This exercise tries to fix both. It's a chance to show what you can do with a real problem, and a preview of the work: the live map, the streaming tracks, and the controls are modeled on one of our main command-and-control (C2) interfaces. If it looks like work you'd enjoy, that's a good sign for both of us. Spend as much time on it as you think it's worth.
+
 ## Goal
 
 Take a design and ship it. You get a pen.dev design, a running backend that simulates flight tracks and streams them over a WebSocket, and a bare SvelteKit starter. You build the frontend: a MapLibre map with the tracks on it and the panels in the design, working against the live stream.
