@@ -1,0 +1,77 @@
+# Flight Track Map — frontend exercise
+
+A take-home exercise for frontend candidates. You get a running backend that simulates flight tracks and streams them over a WebSocket, a pen.dev design, and a bare SvelteKit starter. You build the frontend.
+
+**Candidates: read [INSTRUCTIONS.md](INSTRUCTIONS.md) first.** Everything below is about running what's here.
+
+## What's in this repo
+
+| Path | What it is | Who touches it |
+| --- | --- | --- |
+| `INSTRUCTIONS.md` | The exercise: what to build, how we evaluate it, how to deliver | Candidates read it |
+| `backend/` | Standalone Node app: simulation, REST API, WebSocket stream. Complete. | Nobody modifies it |
+| `frontend/` | Bare client-only SvelteKit starter: Tailwind, shadcn-svelte, MapLibre, proxy to the backend, an empty map | Candidates copy it into their own repo and build from it |
+| `ux/flight-track-map.pen` | The design, in pen.dev format | Candidates implement it (and may improve it) |
+| `docs/build-prompt.md` | The Claude Code prompt that built `backend/` and `frontend/`, with a progress checklist | Maintainers |
+| `docs/design-plan.md` | The plan the design file was built from, with as-built notes | Maintainers |
+| `CLAUDE.md`, `frontend/CLAUDE.md` | Context for Claude Code: repo rules here, stack facts in the starter | Both |
+
+## Prerequisites
+
+- Node 26.13.1 — `nvm use` picks it up from `.nvmrc` in each package
+- A package manager: pnpm is what the repo ships with; npm or yarn work too (delete `pnpm-lock.yaml` first if you switch)
+- The [pen.dev desktop app](https://www.pen.dev/) to open the design
+- Claude Code, with the Pencil MCP (`pencil`) connected so it can read the design — see INSTRUCTIONS.md
+
+## Run the backend
+
+```sh
+cd backend
+pnpm install
+pnpm start
+```
+
+Listens on `http://localhost:3000`. REST under `/api`, WebSocket at `/ws`. Override the port with `PORT=3001 pnpm start`. The full API and message contract is in [`backend/README.md`](backend/README.md).
+
+Quick check that it's alive:
+
+```sh
+npx wscat -c ws://localhost:3000/ws
+```
+
+You should see a `snapshot` message, then `tick` messages four times a second.
+
+## Run the whole system
+
+Two terminals:
+
+```sh
+# terminal 1
+cd backend && pnpm install && pnpm start
+
+# terminal 2
+cd frontend && pnpm install && pnpm dev
+```
+
+Open the URL Vite prints (normally `http://localhost:5173`). You'll see a map centered on the exercise area, zoom and compass controls, and a card that says whether the backend is reachable. That card and the empty map are the whole starter — the rest is the exercise.
+
+The frontend dev server proxies `/api` and `/ws` to the backend, so frontend code uses relative URLs and never needs to know the backend's port.
+
+## Your starting point
+
+When you begin the exercise you have:
+
+- A backend that is already running the simulation and will stream to you the moment you connect
+- A starter that already builds, runs, renders a map, and reaches the backend — scaffolding is done
+- A design to implement, readable by Claude Code through the Pencil MCP
+- An empty `docs/plan/` folder in the starter, which is where your plan goes before your first feature commit
+
+Copy `frontend/` into your own repo and start there. Don't fork this repo.
+
+## If `backend/` or `frontend/` aren't here yet
+
+They haven't been built. `docs/build-prompt.md` is the complete spec: open Claude Code at the root of this repo, paste that file, and it builds both, runs the verification checks, and updates its own progress checklist. The checklist at the top of that file says whether the repo is ready to send to candidates.
+
+## License
+
+Proprietary. Candidates may clone it, copy `frontend/` into their own repo, and publish that repo for review — nothing else. See [LICENSE](LICENSE).
