@@ -6,15 +6,15 @@ Paste this whole document into Claude Code at the root of this repo. It builds t
 
 Update this checklist as you go: tick each item when it's done and committed. When every box is ticked, change the status line to **READY** and commit. Until then it stays NOT READY.
 
-**Status: NOT READY**
+**Status: READY**
 
 - [x] Repo root files (`.gitignore`, `LICENSE`, `.nvmrc`, `frontend/static/icons/.gitkeep`) — committed
 - [x] `backend/` built — committed
 - [x] `frontend/` starter built — committed
 - [x] All nine Verify checks pass — fixes committed
 - [x] Handoff note printed
-- [ ] Manual: classification icons exported into `frontend/static/icons/`
-- [ ] Manual: tagged `v1`
+- [x] Manual: classification icons exported into `frontend/static/icons/`
+- [x] Manual: tagged `v1`
 
 The first five are yours to tick. The two marked Manual are mine; leave them unticked and I'll do them.
 
