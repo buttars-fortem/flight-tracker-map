@@ -22,7 +22,7 @@ The first five are yours to tick. The two marked Manual are mine; leave them unt
 
 These take precedence over anything in the spec below:
 
-- Candidates work in a private copy of the whole repo, and all their code goes in `frontend/`.
+- This is a GitHub template repository. Candidates create a private repo from it with "Use this template", and all their code goes in `frontend/`.
 - The candidate's plan goes in `PLAN.md` at the repo root, which ships with headings for what to cover. There is no `frontend/docs/plan/`.
 - The root `README.md` is the candidate's README: it ships with "How to run" filled in and empty sections for the candidate's write-up. Running details beyond that live in `INSTRUCTIONS.md` and `backend/README.md`.
 - The repo has a single `CLAUDE.md`, at the root, written for the candidate's agent. There is no `frontend/CLAUDE.md`. Maintainer notes are in `docs/maintaining.md`.

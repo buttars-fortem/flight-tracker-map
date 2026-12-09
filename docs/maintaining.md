@@ -2,7 +2,7 @@
 
 Notes for whoever maintains this repo. Candidates don't need this file; `CLAUDE.md` is written for them.
 
-This is a hiring exercise for frontend candidates. Candidates make a private copy of this repo, run `backend/`, and build the design in `ux/flight-track-map.pen` inside `frontend/`, against the backend's WebSocket stream. `INSTRUCTIONS.md` is what they read; `README.md` and `PLAN.md` are templates they complete.
+This is a hiring exercise for frontend candidates. Candidates create a private repo from this template (it is a GitHub template repository), run `backend/`, and build the design in `ux/flight-track-map.pen` inside `frontend/`, against the backend's WebSocket stream. `INSTRUCTIONS.md` is what they read; `README.md` and `PLAN.md` are templates they complete.
 
 ## Layout
 
@@ -19,6 +19,7 @@ This is a hiring exercise for frontend candidates. Candidates make a private cop
 
 ## Rules
 
+- Keep **Template repository** ticked in the repo's Settings → General; candidates' setup depends on it. Changes you push reach only copies made afterward.
 - `frontend/` must contain nothing that solves the exercise: no WebSocket client, no app state, no panels, no interpolation helpers, no example components beyond the empty map and the instructional card. If a change would make the exercise easier, it doesn't belong in the starter.
 - `backend/` is the contract. Any change to its REST or WebSocket behavior must be mirrored in `backend/README.md` and in the "The backend" section of `INSTRUCTIONS.md`.
 - Design changes happen in pen.dev, not by editing `ux/` from a script.

@@ -28,16 +28,12 @@ Do all of the work with Claude Code from the terminal, in auto mode. Claude writ
 
 ## Setup
 
-1. Make a private copy of this repo. Create an empty **private** GitHub repo, add `brandonbuttars` as a collaborator (Settings → Collaborators), then:
+1. Make your own private copy from this template:
+   1. On [this repo's GitHub page](https://github.com/buttars-fortem/flight-tracker-map), click **Use this template → Create a new repository**. Make yourself the owner, choose **Private**, and leave "Include all branches" off.
+   2. In your new repo, go to **Settings → Collaborators** and add `brandonbuttars`.
+   3. Clone it: `git clone <your new repo URL>`, then `cd` into it.
 
-   ```sh
-   git clone https://github.com/buttars-fortem/flight-tracker-map.git
-   cd flight-tracker-map
-   git remote set-url origin <your private repo URL>
-   git push -u origin main
-   ```
-
-   Don't fork it: a fork of a public repo can't be private.
+   Use the template rather than forking: a fork of a public repo can't be private.
 2. Work in that copy with its structure as it is. All your code goes in `frontend/`; don't modify `backend/`. The repo's `CLAUDE.md` points Claude at these instructions, the backend contract, and the design, and holds the stack rules (Svelte 5 runes, `#lib` imports, shadcn-svelte, Node 26.13.1).
 3. Start the backend with `cd backend && pnpm install && pnpm start` (port 3000), and the frontend with `cd frontend && pnpm install && pnpm dev`. `/api` and `/ws` are proxied to the backend, so use relative URLs.
 4. Connect the design (next section).
